@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Apex Bank — Credit Card ADK Workbench (FastAPI :8080)</title>
+  <style>
+    :root { --bg:#0b1120; --card:#111827; --border:#1f2937; --text:#f3f4f6; --muted:#9ca3af; --accent:#38bdf8; --ok:#22c55e; --warn:#f59e0b; --err:#ef4444; }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+    body { margin:0; background:var(--bg); color:var(--text); padding:24px; }
+    .wrap { max-width:1100px; margin:0 auto; }
+    h1 { margin:0 0 4px; font-size:1.5rem; }
+    .sub { color:var(--muted); margin:0 0 20px; font-size:.9rem; }
+    .grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px; }
+    .card h2 { margin:0 0 12px; font-size:1.05rem; color:var(--accent); }
+    label { display:block; font-size:.8rem; color:var(--muted); margin:8px 0 4px; }
+    input, select, textarea { width:100%; background:#0f172a; border:1px solid var(--border); color:var(--text); border-radius:8px; padding:8px 10px; font-size:.9rem; }
+    .row { display:flex; gap:10px; align-items:center; margin-top:10px; flex-wrap:wrap; }
+    .row label { display:flex; gap:6px; align-items:center; margin:0; color:var(--text); }
+    .row input[type=checkbox] { width:auto; }
+    .btns { display:flex; gap:10px; margin-top:16px; flex-wrap:wrap; }
+    button { background:var(--accent); color:#082f49; border:none; border-radius:8px; padding:10px 14px; font-weight:600; cursor:pointer; }
+    button.sec { background:#1e293b; color:var(--text); border:1px solid var(--border); }
+    button.ok { background:var(--ok); color:#052e16; }
+    button.err { background:var(--err); color:#fff; }
+    pre { background:#020617; border:1px solid var(--border); border-radius:10px; padding:14px; overflow:auto; font-size:.82rem; line-height:1.45; }
+    .badge { display:inline-block; padding:3px 9px; border-radius:999px; font-size:.75rem; font-weight:700; background:#1e293b; }
+    @media (max-width:820px) { .grid { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Apex Bank — Credit Card ADK Test Workbench</h1>
+  <p class="sub">Server 3 (FastAPI :8080) | Synthetic Demo | Test Marketing, Underwriting + HITL, and E2E Funnel</p>
+
+  <div class="grid">
+    <div class="card">
+      <h2>1. Lead & Marketing Profile</h2>
+      <label>Lead ID</label><input id="lead_id" value="LEAD-8080" />
+      <label>City</label><input id="city" value="Mumbai" />
+      <label>Monthly Income (INR)</label><input id="mkt_income" type="number" value="120000" />
+      <label>Primary Spend</label>
+      <select id="spend">
+        <option value="travel">travel</option>
+        <option value="groceries_upi">groceries_upi</option>
+        <option value="dining_online">dining_online</option>
+        <option value="first_time_credit">first_time_credit</option>
+      </select>
+      <div class="row">
+        <label><input type="checkbox" id="consent" checked /> Marketing Consent</label>
+        <label><input type="checkbox" id="dnd" /> DND Registered</label>
+      </div>
+      <label>Custom Copy Override (optional — test banned words like "guaranteed approval")</label>
+      <textarea id="custom_pitch" rows="2" placeholder="Leave blank for auto pitch"></textarea>
+    </div>
+
+    <div class="card">
+      <h2>2. Credit Application & Risk Inputs</h2>
+      <label>Application ID</label><input id="app_id" value="APP-8080" />
+      <label>Applicant Name</label><input id="name" value="Rohan Verma" />
+      <label>Synthetic PAN (masked automatically)</label><input id="pan" value="ABCDE1234F" />
+      <div class="grid">
+        <div><label>Age</label><input id="age" type="number" value="32" /></div>
+        <div><label>CIBIL Score</label><input id="cibil" type="number" value="790" /></div>
+      </div>
+      <div class="grid">
+        <div><label>Monthly Income (INR)</label><input id="uw_income" type="number" value="160000" /></div>
+        <div><label>Existing EMI (INR)</label><input id="emi" type="number" value="20000" /></div>
+      </div>
+      <div class="grid">
+        <div><label>Requested Limit (INR)</label><input id="req_limit" type="number" value="450000" /></div>
+        <div><label>30d Velocity</label><input id="vel" type="number" value="1" /></div>
+      </div>
+      <div class="row">
+        <label><input type="checkbox" id="kyc" checked /> KYC Verified</label>
+        <label><input type="checkbox" id="ip_mismatch" /> IP Country Mismatch</label>
+        <label><input type="checkbox" id="live_adk" /> Live ADK + LLM</label>
+      </div>
+    </div>
+  </div>
+
+  <div class="btns">
+    <button class="sec" onclick="callApi('/api/marketing', null)">Test Marketing Only</button>
+    <button class="sec" onclick="callApi('/api/underwrite', null)">Test Underwriting Only</button>
+    <button onclick="callApi('/api/e2e', null)">Run Full E2E Funnel</button>
+    <button class="ok" onclick="callApi('/api/e2e', true)">HITL: Officer Approve</button>
+    <button class="err" onclick="callApi('/api/e2e', false)">HITL: Officer Reject</button>
+  </div>
+
+  <div class="card" style="margin-top:16px;">
+    <h2>Response & Masked Audit Output <span id="statusBadge" class="badge">READY</span></h2>
+    <pre id="out">Click any button above to run a test...</pre>
+  </div>
+</div>
+
+<script>
+function buildPayloads() {
+  return {
+    lead: {
+      lead_id: document.getElementById('lead_id').value,
+      city: document.getElementById('city').value,
+      monthly_income_inr: Number(document.getElementById('mkt_income').value),
+      primary_spend_category: document.getElementById('spend').value,
+      marketing_consent: document.getElementById('consent').checked,
+      dnd_registered: document.getElementById('dnd').checked
+    },
+    application: {
+      application_id: document.getElementById('app_id').value,
+      applicant_name: document.getElementById('name').value,
+      pan_synthetic: document.getElementById('pan').value,
+      age: Number(document.getElementById('age').value),
+      employment_type: 'salaried',
+      monthly_income_inr: Number(document.getElementById('uw_income').value),
+      existing_monthly_emi_inr: Number(document.getElementById('emi').value),
+      requested_card_id: 'CARD_MILES_PLATINUM',
+      requested_limit_inr: Number(document.getElementById('req_limit').value),
+      kyc_verified: document.getElementById('kyc').checked,
+      cibil_score: Number(document.getElementById('cibil').value),
+      ip_country_mismatch: document.getElementById('ip_mismatch').checked,
+      recent_applications_30d: Number(document.getElementById('vel').value)
+    }
+  };
+}
+
+async function callApi(endpoint, officerApproved) {
+  const badge = document.getElementById('statusBadge');
+  const out = document.getElementById('out');
+  badge.textContent = 'RUNNING...';
+  const { lead, application } = buildPayloads();
+  const useLive = document.getElementById('live_adk').checked;
+  const customPitch = document.getElementById('custom_pitch').value.trim() || null;
+
+  let payload = { use_live_adk: useLive };
+  if (endpoint === '/api/marketing') payload = { ...payload, lead, custom_pitch: customPitch };
+  else if (endpoint === '/api/underwrite') payload = { ...payload, application, officer_approved: officerApproved };
+  else payload = { ...payload, lead, application, officer_approved: officerApproved, custom_pitch: customPitch };
+
+  try {
+    const res = await fetch(endpoint, { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload) });
+    const data = await res.json();
+    badge.textContent = 'HTTP ' + res.status;
+    out.textContent = JSON.stringify(data, null, 2);
+  } catch (err) {
+    badge.textContent = 'ERROR';
+    out.textContent = String(err);
+  }
+}
+</script>
+</body>
+</html>

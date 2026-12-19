@@ -1,0 +1,1 @@
+"""FastAPI + HTML Dashboard package."""
