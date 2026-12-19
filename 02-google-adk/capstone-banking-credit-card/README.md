@@ -30,6 +30,7 @@ $env:LLM_PROVIDER="ollama"
 $env:OLLAMA_BASE_URL="https://<your-tunnel>.trycloudflare.com"
 $env:OLLAMA_MODEL="qwen2.5:7b"   # or qwen2.5vl:7b / llama3.2
 $env:OLLAMA_NUM_CTX="4096"
+```
 
 Run directly from inside `02-google-adk/capstone-banking-credit-card/`:
 ```powershell
