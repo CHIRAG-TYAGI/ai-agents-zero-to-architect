@@ -16,7 +16,7 @@
 - **Key prebuilts:**
   - `ToolNode(tools)`: Automatically executes every tool call requested in the last `AIMessage` and returns `ToolMessage`s.
   - `tools_condition`: Built-in router—returns `"tools"` if `last_message.tool_calls` is non-empty, else `END`.
-- **Runnable file:** [`code/02_react_agent_memory.py`](./code/02_react_agent_memory.py)
+- **Runnable file:** [`code/02_react_checkpointed_agent.py`](./code/02_react_checkpointed_agent.py)
 
 ---
 
@@ -47,7 +47,7 @@ def sensitive_action(amount: float) -> str:
 graph.stream(Command(resume={"approved": True}), config, stream_mode="values")
 ```
 - **Mandatory rule:** `interrupt()` **requires** a `checkpointer` at `.compile(checkpointer=...)` so the paused state can be saved and rehydrated.
-- **Runnable file:** [`code/03_hitl_approval_agent.py`](./code/03_hitl_approval_agent.py)
+- **Runnable file:** [`code/03_hitl_interrupt_gate.py`](./code/03_hitl_interrupt_gate.py)
 
 ---
 
@@ -57,7 +57,7 @@ graph.stream(Command(resume={"approved": True}), config, stream_mode="values")
   1. **Routing via `add_conditional_edges`** (classic, explicit edges visible in graph visualization).
   2. **Routing via `Command(goto="worker", update={...})`** (node returns both a state update and the next destination dynamically).
 - **When to split into Multi-Agent:** Only when a single agent hits **tool overload** (>10–15 tools), **prompt bloat** (conflicting personas), or **context isolation** needs (e.g., keeping noisy search results out of the final writer's context).
-- **Runnable file:** [`code/04_multi_agent_supervisor.py`](./code/04_multi_agent_supervisor.py)
+- **Runnable file:** [`code/04_supervisor_agent_routing.py`](./code/04_supervisor_agent_routing.py)
 
 ---
 

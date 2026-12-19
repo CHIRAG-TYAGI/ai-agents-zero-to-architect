@@ -17,12 +17,12 @@ from langgraph.prebuilt import ToolNode, tools_condition
 from langgraph.checkpoint.memory import InMemorySaver
 from langgraph.types import interrupt, Command
 
-from llm_helper import get_llm
+from model_provider import get_llm
 
 
 @tool
 def send_production_alert(channel: str, message: str) -> str:
-    """Send an alert to a production channel. Requires human approval."""
+    """Simulate an alert response; no external alerting service is connected."""
     human_decision = interrupt(
         {
             "action": "send_production_alert",
@@ -32,8 +32,8 @@ def send_production_alert(channel: str, message: str) -> str:
         }
     )
     if human_decision.get("approved", False):
-        return f"Sent alert to #{channel}: {message}"
-    return "Cancelled: Human rejected sending the production alert."
+        return f"SIMULATED: alert approved for #{channel}: {message}"
+    return "SIMULATED: alert cancelled after human rejection."
 
 
 tools = [send_production_alert]

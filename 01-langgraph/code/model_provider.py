@@ -2,7 +2,7 @@
 
 Supports free local Ollama by default, or Gemini / OpenAI via env vars:
   LLM_PROVIDER=ollama  (default, $0 local; requires `ollama pull llama3.2`)
-  LLM_PROVIDER=gemini  (free tier available; requires GOOGLE_API_KEY)
+  LLM_PROVIDER=gemini  (requires GOOGLE_API_KEY; provider pricing/quotas apply)
   LLM_PROVIDER=openai  (requires OPENAI_API_KEY)
 """
 

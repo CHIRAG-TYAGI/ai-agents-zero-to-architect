@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+env/
+
+# Environment & Secrets
+.env
+.env.*
+*.key
+*.pem
+
+# OS & Editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Personal Notes & Local Scratch (Never Commit!)
+.agents/
+personal/
+private/
+scratch/
+*.personal.md
+*.private.md
+*.local.*
+*.db
+*.sqlite

@@ -80,4 +80,4 @@ You build the blueprint on `StateGraph(AgentState)`, then call `.compile(checkpo
 ---
 
 ## 4. Hands-On Check (No API Key Required!)
-Run [`code/01_basic_state_graph.py`](./code/01_basic_state_graph.py) right now to see `State`, `Annotated` reducers, conditional edges, and a cyclic loop executing locally with **zero LLM cost**.
+Run [`code/01_cyclic_state_graph.py`](./code/01_cyclic_state_graph.py) right now to see `State`, `Annotated` reducers, conditional edges, and a cyclic loop executing locally with **zero LLM cost**.

@@ -1,6 +1,8 @@
 # AI Agents: Zero to Architect
 
-A practical learning path for understanding AI agent architecture. The repository combines concise explanations with runnable Python examples so you can study a concept, run it, and adapt it.
+A practical learning path for understanding AI agent architecture. The repository combines concise explanations with runnable Python examples so you can study concepts and run the examples.
+
+> **Learning demos only:** Business-domain examples use synthetic inputs, mock rules, and model-generated text. They are not for processing real refunds, loan applications, insurance claims, production incidents, or live market research.
 
 ## Start here
 
@@ -13,9 +15,10 @@ A practical learning path for understanding AI agent architecture. The repositor
 | Path | Contents |
 | --- | --- |
 | [`00-foundations/`](./00-foundations/01-agent-anatomy-and-selection.md) | Core agent concepts and architecture choices |
-| [`01-langgraph/`](./01-langgraph/) | Three guides and four runnable examples: basic graph, ReAct with memory, human-in-the-loop, and multi-agent supervisor |
+| [`01-langgraph/`](./01-langgraph/) | Four guides (basics, patterns, internals, 5 business-domain multi-agent recipes) and nine runnable examples |
 
 More framework modules will be added as they are ready. Only the paths listed above are currently part of this repository.
+Step-by-step traces for the runnable examples are in [`01-langgraph/walkthroughs/`](./01-langgraph/walkthroughs/).
 
 ## Quick start
 
@@ -48,7 +51,7 @@ python -m pip install -r 01-langgraph/code/requirements.txt
 Run the basic state-graph lesson. It uses no LLM, API key, or cloud account:
 
 ```shell
-python 01-langgraph/code/01_basic_state_graph.py
+python 01-langgraph/code/01_cyclic_state_graph.py
 ```
 
 ## Run the LLM-backed examples
@@ -57,10 +60,10 @@ The examples use Ollama by default. Install Ollama, make sure it is running, and
 
 ```shell
 ollama pull llama3.2
-python 01-langgraph/code/02_react_agent_memory.py
+python 01-langgraph/code/02_react_checkpointed_agent.py
 ```
 
-The other LLM-backed examples are `03_hitl_approval_agent.py` and `04_multi_agent_supervisor.py` in the same `code/` directory. The human-approval example pauses and asks for a decision in the terminal.
+The other LLM-backed examples in `01-langgraph/code/` are `03_hitl_interrupt_gate.py`, `04_supervisor_agent_routing.py`, and the 5 business-domain multi-agent recipes (`05_ecommerce_refund_triage_hitl.py` through `09_market_research_mapreduce_reflection.py`). See [04-business-domain-recipes.md](./01-langgraph/04-business-domain-recipes.md) for architecture diagrams and use cases.
 
 To select a cloud provider, set `LLM_PROVIDER` and the provider's API key in your shell:
 
