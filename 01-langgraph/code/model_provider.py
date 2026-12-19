@@ -1,7 +1,10 @@
 """Shared LLM loader for 01-langgraph recipes.
 
-Supports free local Ollama by default, or Gemini / OpenAI via env vars:
+Supports Ollama locally by default, or Gemini / OpenAI via env vars:
   LLM_PROVIDER=ollama  (default, $0 local; requires `ollama pull llama3.2`)
+  OLLAMA_BASE_URL      (optional; override the Ollama endpoint, e.g. a tunnel URL)
+  OLLAMA_MODEL         (optional; Ollama model tag, defaults to llama3.2)
+  OLLAMA_NUM_CTX       (optional; context window, use 4096 as a T4 starting point)
   LLM_PROVIDER=gemini  (requires GOOGLE_API_KEY; provider pricing/quotas apply)
   LLM_PROVIDER=openai  (requires OPENAI_API_KEY)
 """
@@ -17,7 +20,14 @@ def get_llm(temperature: float = 0.0):
         from langchain_ollama import ChatOllama
 
         model = os.getenv("OLLAMA_MODEL", "llama3.2")
-        return ChatOllama(model=model, temperature=temperature)
+        base_url = os.getenv("OLLAMA_BASE_URL")
+        num_ctx = os.getenv("OLLAMA_NUM_CTX")
+        kwargs = {"model": model, "temperature": temperature}
+        if base_url:
+            kwargs["base_url"] = base_url
+        if num_ctx:
+            kwargs["num_ctx"] = int(num_ctx)
+        return ChatOllama(**kwargs)
 
     if provider == "gemini":
         from langchain_google_genai import ChatGoogleGenerativeAI

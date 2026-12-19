@@ -15,7 +15,7 @@ A practical learning path for understanding AI agent architecture. The repositor
 | Path | Contents |
 | --- | --- |
 | [`00-foundations/`](./00-foundations/01-agent-anatomy-and-selection.md) | Core agent concepts and architecture choices |
-| [`01-langgraph/`](./01-langgraph/) | Four guides (basics, patterns, internals, 5 business-domain multi-agent recipes) and nine runnable examples |
+| [`01-langgraph/`](./01-langgraph/) | Five guides (basics, patterns, internals, business-domain recipes, and free Colab/Ollama setup) and nine runnable examples |
 
 More framework modules will be added as they are ready. Only the paths listed above are currently part of this repository.
 Step-by-step traces for the runnable examples are in [`01-langgraph/walkthroughs/`](./01-langgraph/walkthroughs/).
@@ -64,6 +64,8 @@ python 01-langgraph/code/02_react_checkpointed_agent.py
 ```
 
 The other LLM-backed examples in `01-langgraph/code/` are `03_hitl_interrupt_gate.py`, `04_supervisor_agent_routing.py`, and the 5 business-domain multi-agent recipes (`05_ecommerce_refund_triage_hitl.py` through `09_market_research_mapreduce_reflection.py`). See [04-business-domain-recipes.md](./01-langgraph/04-business-domain-recipes.md) for architecture diagrams and use cases.
+
+To run these examples from your PC using a free Colab GPU runtime, see [05-zero-cost-colab-ollama-setup.md](./01-langgraph/05-zero-cost-colab-ollama-setup.md). Colab GPU access is subject to availability and quotas.
 
 To select a cloud provider, set `LLM_PROVIDER` and the provider's API key in your shell:
 
