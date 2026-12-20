@@ -9,7 +9,8 @@ A practical learning path for understanding AI agent architecture. The repositor
 1. Read [Agent Foundations](./00-foundations/01-agent-anatomy-and-selection.md) for agent anatomy, ReAct, workflows, MCP/A2A, and framework selection.
 2. Explore the [LangGraph module](./01-langgraph/) for graph state, reducers, tool calling, checkpoints, human approval, and supervisor patterns.
 3. Explore the [Google ADK module](./02-google-adk/) for the same concepts and 5 business-domain recipes rebuilt using `LlmAgent`, `SequentialAgent`, `ParallelAgent`, `LoopAgent`, and `BaseAgent`.
-4. Run the no-LLM example below before trying the LLM-backed scripts.
+4. Explore the [CrewAI module](./03-crewai/) for `CrewAI Flows` (`@start`, `@listen`, `@router`) + focused `Crews` across the same 9 examples and Banking Capstone.
+5. Run the no-LLM example below before trying the LLM-backed scripts.
 
 ## What's included
 
@@ -17,10 +18,11 @@ A practical learning path for understanding AI agent architecture. The repositor
 | --- | --- |
 | [`00-foundations/`](./00-foundations/01-agent-anatomy-and-selection.md) | Core agent concepts and architecture choices |
 | [`01-langgraph/`](./01-langgraph/) | Five guides (basics, patterns, internals, business-domain recipes, and free Colab/Ollama setup) and nine runnable examples |
-| [`02-google-adk/`](./02-google-adk/) | **Google ADK (GCP)**: Four guides (`LlmAgent`, Workflow Agents, Internals, 5 Business-Domain Recipes), step-by-step walkthroughs, and nine runnable examples |
+| [`02-google-adk/`](./02-google-adk/) | **Google ADK (GCP)**: Four guides (`LlmAgent`, Workflow Agents, Internals, 5 Business-Domain Recipes), step-by-step walkthroughs, nine examples + segregated Banking Capstone (`3 UIs`) |
+| [`03-crewai/`](./03-crewai/) | **CrewAI**: Four guides (`Flows` + `Crews`, Internals, 5 Business-Domain Recipes), step-by-step walkthroughs, nine examples + segregated Banking Capstone |
 
 More framework modules will be added as they are ready. Only the paths listed above are currently part of this repository.
-Step-by-step traces for the runnable examples are in [`01-langgraph/walkthroughs/`](./01-langgraph/walkthroughs/) and [`02-google-adk/walkthroughs/`](./02-google-adk/walkthroughs/).
+Step-by-step traces for the runnable examples are in [`01-langgraph/walkthroughs/`](./01-langgraph/walkthroughs/), [`02-google-adk/walkthroughs/`](./02-google-adk/walkthroughs/), and [`03-crewai/walkthroughs/`](./03-crewai/walkthroughs/).
 
 ## Quick start
 
