@@ -1,0 +1,18 @@
+command:
+  - "streamlit"
+  - "run"
+  - "app.py"
+  - "--server.port=8000"
+  - "--server.address=0.0.0.0"
+
+env:
+  - name: DATABRICKS_MODE
+    value: "databricks"
+  - name: DATABRICKS_CATALOG
+    value: "workspace"
+  - name: DATABRICKS_SCHEMA
+    value: "credit_copilot"
+  - name: DATABRICKS_LLM_ENDPOINT
+    value: "databricks-meta-llama-3-3-70b-instruct"
+  - name: MLFLOW_DISABLE_AGENT_HINT
+    value: "1"

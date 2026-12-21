@@ -20,9 +20,11 @@ A practical learning path for understanding AI agent architecture. The repositor
 | [`01-langgraph/`](./01-langgraph/) | Five guides (basics, patterns, internals, business-domain recipes, and free Colab/Ollama setup) and nine runnable examples |
 | [`02-google-adk/`](./02-google-adk/) | **Google ADK (GCP)**: Four guides (`LlmAgent`, Workflow Agents, Internals, 5 Business-Domain Recipes), step-by-step walkthroughs, nine examples + segregated Banking Capstone (`3 UIs`) |
 | [`03-crewai/`](./03-crewai/) | **CrewAI**: Four guides (`Flows` + `Crews`, Internals, 5 Business-Domain Recipes), step-by-step walkthroughs, nine examples + segregated Banking Capstone |
+| [`04-langchain-lcel-rag/`](./04-langchain-lcel-rag/) | **LangChain `1.x`, LCEL & RAG**: Three guides (`LCEL`, Structured Output, RAG, `create_agent` internals), step-by-step walkthroughs, and 4 runnable scripts |
+| [`05-databricks-mosaic-ai/`](./05-databricks-mosaic-ai/) | **Databricks Mosaic AI (Free Edition)**: Mental model, connection guide, and runnable **FinTech Credit & Policy Copilot** (`UC Functions` + `Vector Search` + `LangGraph` + `MLflow` + `Databricks App`, with `$0` local offline mode) |
 
 More framework modules will be added as they are ready. Only the paths listed above are currently part of this repository.
-Step-by-step traces for the runnable examples are in [`01-langgraph/walkthroughs/`](./01-langgraph/walkthroughs/), [`02-google-adk/walkthroughs/`](./02-google-adk/walkthroughs/), and [`03-crewai/walkthroughs/`](./03-crewai/walkthroughs/).
+Step-by-step traces for the runnable examples are in [`01-langgraph/walkthroughs/`](./01-langgraph/walkthroughs/), [`02-google-adk/walkthroughs/`](./02-google-adk/walkthroughs/), [`03-crewai/walkthroughs/`](./03-crewai/walkthroughs/), and [`04-langchain-lcel-rag/walkthroughs/`](./04-langchain-lcel-rag/walkthroughs/).
 
 ## Quick start
 

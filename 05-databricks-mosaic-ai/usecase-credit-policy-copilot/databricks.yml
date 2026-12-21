@@ -1,0 +1,18 @@
+bundle:
+  name: credit_policy_copilot
+
+workspace:
+  # Default profile created via: databricks auth login --host <url> --profile free-ed
+  profile: free-ed
+
+resources:
+  apps:
+    credit_policy_copilot_app:
+      name: "credit-policy-copilot"
+      description: "FinTech Credit & Policy Copilot (Free Edition Serverless App)"
+      source_code_path: .
+
+targets:
+  dev:
+    mode: development
+    default: true
