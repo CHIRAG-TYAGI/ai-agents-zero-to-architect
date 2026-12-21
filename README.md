@@ -89,4 +89,6 @@ For OpenAI, use `LLM_PROVIDER=openai` and set `OPENAI_API_KEY`. Never put real A
 
 ## License
 
-No license file is currently included. Public visibility lets people view the repository, but reuse and redistribution terms are not specified yet.
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
+
+This project is licensed under the [MIT License](./LICENSE).
