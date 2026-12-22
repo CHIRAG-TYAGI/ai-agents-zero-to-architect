@@ -1,0 +1,10 @@
+.venv/
+.env
+.env.*
+!.env.example
+__pycache__/
+*.log
+*.key
+*.pem
+.pytest_cache/
+chat_export*.txt

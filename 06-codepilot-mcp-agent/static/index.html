@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en" data-theme="linear-dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title>CodePilot MCP</title>
+  <link rel="stylesheet" href="/static/styles.css?v=3">
+  <script src="/static/app.js?v=3" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="CodePilot MCP home"><span class="brand-mark">C</span><span>codepilot mcp</span></a>
+      <div class="workspace-switcher">
+        <span class="eyebrow">WORKSPACE</span>
+        <span id="workspacePath" class="workspace-path">Loading…</span>
+        <button id="changeWorkspace" class="button button-quiet" type="button">Change workspace</button>
+      </div>
+      <div class="topbar-right">
+        <div class="model-status"><span id="statusDot" class="status-dot"></span><div><strong id="statusLabel">Checking LLM</strong><small id="modelName">—</small></div></div>
+        <label class="theme-control"><span class="sr-only">Theme</span><select id="themeSelect" aria-label="Theme switcher"><option value="linear-dark">Linear Dark</option><option value="tokyo-night">Tokyo Night</option><option value="nordic-frost">Nordic Frost</option><option value="monokai-amber">Monokai Amber</option><option value="github-light">GitHub Light</option></select></label>
+        <button id="openFiles" class="button button-quiet" type="button" title="Browse workspace files">Files</button>
+        <button id="exportChat" class="button button-quiet" type="button" title="Download chat as Markdown">Export</button>
+        <button id="newTask" class="button button-primary" type="button">＋ New task</button>
+      </div>
+    </header>
+
+    <main class="main-pane">
+      <section class="welcome-row"><div><span class="eyebrow">LOCAL AGENT</span><h1>What are we building?</h1><p>Ask Mini Coder to inspect, explain, or change this workspace.</p></div><span class="turn-limit">MAX 8 TURNS</span></section>
+      <div class="quick-starts" aria-label="Suggested tasks">
+        <button class="chip" data-prompt="Inspect the repository and explain how its tests run." type="button">Inspect repo &amp; tests</button>
+        <button class="chip" data-prompt="Explain the project architecture and identify the main entry points." type="button">Explain architecture</button>
+        <button class="chip" data-prompt="Run pytest -v and summarize the results." type="button">Run pytest -v</button>
+      </div>
+      <section id="taskStream" class="task-stream" aria-live="polite"><div id="emptyState" class="empty-state"><div class="empty-orbit">✳</div><strong>Your agent workspace is ready</strong><span>Start with a task above or write your own below.</span></div></section>
+      <form id="taskForm" class="prompt-box"><textarea id="taskInput" rows="2" placeholder="Describe a task for your coding agent…" aria-label="Task prompt" required></textarea><div class="prompt-footer"><span class="prompt-hint"><kbd>Enter</kbd> to run · <kbd>Shift + Enter</kbd> for a new line</span><button id="sendTask" class="button button-primary" type="submit">Run task <span aria-hidden="true">↗</span></button></div></form>
+      <details id="consolePanel" class="console-panel"><summary><span class="console-icon">⌘</span> Live tool &amp; verification output <span id="consoleCount" class="console-count">0</span><span class="summary-caret">⌄</span></summary><div id="consoleOutput" class="console-output"><div class="muted small">Tool and verification output appears here.</div></div></details>
+    </main>
+  </div>
+
+  <div id="fileDrawer" class="drawer-backdrop" hidden>
+    <section class="file-drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+      <header class="drawer-header">
+        <div><span id="drawerKicker" class="eyebrow">CODE VIEWER</span><h2 id="drawerTitle">File</h2></div>
+        <div class="drawer-actions">
+          <button id="copyArtifact" class="button button-quiet" type="button">Copy</button>
+          <button id="downloadArtifact" class="button button-quiet" type="button">Download</button>
+          <button id="closeDrawer" class="icon-button" type="button" aria-label="Close file viewer">×</button>
+        </div>
+      </header>
+      <div id="drawerFilesList" class="drawer-files-list" hidden></div>
+      <pre id="fileContent" class="code-viewer"><code>Choose a file from the workspace tree.</code></pre>
+    </section>
+  </div>
+  <div id="toastRegion" class="toast-region" role="status" aria-live="polite"></div>
+</body>
+</html>
